@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Longwater swimming club</title>
+<meta name="description" content="A sample website for a made-up swimming club, with a live pool you can touch.">
+<meta property="og:title" content="Longwater swimming club">
+<meta property="og:description" content="A sample website for a made-up swimming club, with a live pool you can touch.">
+<meta property="og:url" content="https://dtsivion-cmyk.github.io/longwater/">
+<meta property="og:image" content="https://dtsivion-cmyk.github.io/longwater/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;650;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0a2c44;--tile:#f6faf9;--aqua:#9fe0e4;--red:#d93a22;--line:#0a2c4426}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--tile);color:var(--ink);font:17px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(30px,3.7vw,50px)}
+h2{font-size:clamp(31px,4vw,50px)}
+a{color:inherit;text-underline-offset:4px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:4px;background:var(--red);color:#fff;font-weight:650;text-decoration:none;white-space:nowrap}
+.go:hover{background:#b92d18}
+
+/* first screen: deck, pool, deck */
+#top{height:100svh;min-height:600px;max-height:1100px;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.deck{background:var(--tile);padding:0 max(5vw,16px);position:relative;z-index:1}
+nav{min-height:68px;display:flex;align-items:center;gap:30px}
+nav b{font:400 19px "Archivo Black",Archivo,sans-serif;margin-right:auto}
+nav a{text-decoration:none;font-weight:500;padding:11px 0}
+nav a:hover{text-decoration:underline}
+#pool{position:relative;background:#3cb9c8;overflow:hidden;touch-action:pan-y;box-shadow:inset 0 7px 0 var(--ink),inset 0 -7px 0 var(--ink)}
+#pool canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#pool::after{content:"";position:absolute;inset:0;border-block:7px solid var(--ink);pointer-events:none}
+.lead{padding-block:clamp(22px,3vw,38px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto;gap:clamp(18px,4vw,60px);align-items:center}
+
+/* three waters */
+#water{color:#fff;background:var(--w,#0b7286)}
+#water .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);align-items:end}
+#deg{font:400 clamp(130px,25vw,340px)/.78 "Archivo Black",Archivo,sans-serif;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+#wtext{min-height:11.5em}
+#wtext h3{font-size:28px;line-height:1.15;margin:26px 0 8px}
+#wtext p{max-width:46ch}
+.rope{grid-column:1/-1;margin-top:14px}
+#temp{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:none;margin:0;cursor:grab;display:block}
+#temp::-webkit-slider-runnable-track{height:18px;border-radius:9px;background:repeating-linear-gradient(90deg,#0003 0 2px,#0000 2px 18px),repeating-linear-gradient(90deg,#fff 0 90px,var(--ink) 90px 126px)}
+#temp::-moz-range-track{height:18px;border-radius:9px;background:repeating-linear-gradient(90deg,#0003 0 2px,#0000 2px 18px),repeating-linear-gradient(90deg,#fff 0 90px,var(--ink) 90px 126px)}
+#temp::-webkit-slider-thumb{-webkit-appearance:none;width:50px;height:50px;margin-top:-16px;border-radius:50%;border:7px solid #fff;background:var(--ink);box-shadow:0 5px 0 #0004}
+#temp::-moz-range-thumb{width:36px;height:36px;border-radius:50%;border:7px solid #fff;background:var(--ink)}
+.picks{position:relative;height:44px}.picks button{position:absolute;left:0}.picks button:nth-child(2){left:64%;transform:translateX(-50%)}.picks button:nth-child(3){left:auto;right:0}
+.picks button{background:none;border:0;min-height:44px;padding:0;font-weight:650;color:#fff;text-align:left}
+.picks button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+
+/* timetable */
+#swim{background:var(--aqua)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 50px;margin-bottom:28px}
+.head p{max-width:44ch}
+#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:22px}
+#days button{min-height:58px;border:2px solid var(--ink);background:none;border-radius:4px;line-height:1.15;padding:4px}
+#days b{display:block;font-size:19px}
+#days button[aria-pressed=true]{background:var(--ink);color:#fff}
+.scroll{overflow-x:auto;padding-bottom:6px}
+#lanes{min-width:860px;background:#2fa9ba;border:8px solid var(--ink);padding:0;position:relative}
+.hours{min-width:860px;display:flex;justify-content:space-between;font-size:14px;font-weight:500;padding:0 8px 6px 58px;font-variant-numeric:tabular-nums}
+.hours span{width:0;white-space:nowrap}.hours span:last-child{direction:rtl}
+.lane{height:50px;position:relative;margin-left:50px}
+.lane+.lane{border-top:5px dotted #fff}
+.lane i{position:absolute;left:-50px;width:50px;top:0;bottom:0;display:grid;place-items:center;font:400 18px "Archivo Black",Archivo,sans-serif;color:var(--ink)}
+.s{position:absolute;top:6px;bottom:6px;border:0;border-radius:3px;padding:0 10px;font-size:14px;line-height:1.1;display:flex;align-items:center;text-align:left;overflow:hidden;white-space:nowrap}
+div.s{background:#0a2c44;color:#fff}
+div.family{background:#ffd23e;color:var(--ink)}
+button.s{background:#fff;font-weight:650}
+button.s:hover{background:#ffe9e4}
+button.s[aria-pressed=true]{background:var(--red);color:#fff}
+#book{margin-top:26px;background:var(--tile);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);border-radius:4px;overflow:hidden}
+#book>div{padding:26px 28px}
+#book h3{font-size:22px;line-height:1.2;margin-bottom:14px}
+#times{display:flex;flex-wrap:wrap;gap:8px}
+#times button{min-height:46px;padding:0 15px;border:2px solid var(--ink);background:none;border-radius:4px;font-variant-numeric:tabular-nums}
+#times button[aria-pressed=true]{background:var(--ink);color:#fff}
+.step{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px}
+.step span{display:flex;align-items:center}
+.step output{width:34px;text-align:center;font-weight:800;font-size:20px}
+.step button{width:44px;height:44px;border:2px solid var(--ink);background:none;border-radius:50%;font-size:22px;line-height:1}
+.step button:disabled{opacity:.3;cursor:default}
+.pay{background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.pay strong{font:400 46px/1 "Archivo Black",Archivo,sans-serif}
+#said{grid-column:1/-1;background:#fff;font-weight:650}
+#said:empty{display:none}
+
+/* prices */
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(28px,6vw,90px)}
+.price p{margin-top:16px;max-width:38ch}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;padding:20px 0;border-top:3px solid var(--ink)}
+.row:last-child{border-bottom:3px solid var(--ink)}
+.row dt{font-weight:800;font-size:23px;line-height:1.2}
+.row dt small{display:block;font-weight:400;font-size:16px;margin-top:4px}
+.row dd{font:400 clamp(40px,5.4vw,70px)/1 "Archivo Black",Archivo,sans-serif;letter-spacing:-.04em}
+
+/* deep end + visit */
+#deep{display:block;width:100%;height:430px;background:var(--tile)}
+#visit{background:var(--ink);color:#fff}
+#prices{padding-bottom:0}
+@media(max-width:1240px){.shallow{display:none}}
+.visit{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,60px)}
+.visit h3{font-size:19px;margin-bottom:8px}
+.visit .go{margin-top:24px}
+.note{margin-top:clamp(44px,6vw,84px);padding-top:22px;border-top:1px solid #ffffff40;font-size:15px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px}
+
+@media(max-width:860px){
+ .lead{grid-template-columns:minmax(0,1fr) auto}.lead h1{grid-column:1/-1}
+ #book{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#book>div:first-child{grid-column:1/-1;padding-bottom:4px}
+ .visit{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.visit>div:first-child{grid-column:1/-1}
+}
+@media(max-width:600px){
+ nav{gap:18px;min-height:60px}nav .w{display:none}
+ .lead{grid-template-columns:minmax(0,1fr);gap:14px}
+ #water .in,.price,#book{grid-template-columns:minmax(0,1fr)}
+ #wtext h3{margin-top:18px}
+ .picks button{font-size:15px}
+ #days{gap:4px}#days button{font-size:14px;border-width:1.5px}
+ #deep{height:360px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="top">
+ <div class="deck"><nav aria-label="Main"><b>Longwater</b><a class="w" href="#water">The water</a><a href="#swim">Timetable</a><a href="#prices">Prices</a><a class="w" href="#visit">Visit</a></nav></div>
+ <div id="pool" role="img" aria-label="Looking down into a swimming pool. The name Longwater is set in dark mosaic tiles on the floor while two swimmers pass over it."><canvas id="gl"></canvas><canvas id="over"></canvas></div>
+ <div class="deck lead">
+  <h1>Fifty metres of warm water, open from six.</h1>
+  <p>Eight lanes, a cold plunge and a hot pool under the open sky. Come for one swim or come every morning.</p>
+  <a class="go" href="#swim">Book a lane</a>
+ </div>
+</header>
+
+<main>
+<section class="band" id="water">
+ <div class="in">
+  <div id="deg" aria-hidden="true">28°</div>
+  <div id="wtext"><h2>Three pools, three temperatures</h2><h3 id="wname"></h3><p id="wdesc"></p></div>
+  <div class="rope">
+   <input type="range" id="temp" min="8" max="39" value="28" aria-label="Water temperature in degrees Celsius">
+   <div class="picks" id="picks"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="swim">
+ <div class="in">
+  <div class="head"><h2>Find a free lane</h2><p>White lanes are open to everyone. Pick one, choose your hour, and your swim is worked out underneath.</p></div>
+  <div id="days" role="group" aria-label="Day"></div>
+  <div class="scroll" tabindex="0" aria-label="Lane timetable, scrolls sideways"><div class="hours" id="hours"></div><div id="lanes"></div></div>
+  <div id="book">
+   <div><h3 id="pick"></h3><div id="times" role="group" aria-label="Start time"></div></div>
+   <div>
+    <div class="step">Swimmers<span><button data-k="people" data-d="-1" aria-label="One swimmer fewer">−</button><output id="people"></output><button data-k="people" data-d="1" aria-label="One swimmer more">+</button></span></div>
+    <div class="step">Towels, $3<span><button data-k="towels" data-d="-1" aria-label="One towel fewer">−</button><output id="towels"></output><button data-k="towels" data-d="1" aria-label="One towel more">+</button></span></div>
+   </div>
+   <div class="pay"><div>Total<br><strong id="total"></strong></div><button class="go" id="hold">Book this swim</button></div>
+   <div id="said" role="status"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="prices">
+ <div class="in price">
+  <div><h2>Pay for the swims you’ll really take</h2><p>Every ticket covers all three pools, a locker and as long as you like in the showers.</p></div>
+  <dl id="plist"></dl>
+ </div>
+</section>
+
+<svg id="deep" viewBox="0 0 1600 430" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Side view of the pool: 1.2 metres deep at the shallow end and 3.8 metres under the diving platform">
+ <defs>
+  <linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7fdbe2"/><stop offset="1" stop-color="#1b8fa6"/></linearGradient>
+  <clipPath id="wc"><path d="M0 190H1470V396H1130C1010 396 900 268 760 262L0 250Z"/></clipPath>
+ </defs>
+ <path d="M0 178H1600V430H0Z" fill="#0a2c44"/>
+ <g clip-path="url(#wc)"><rect y="190" width="1600" height="240" fill="url(#wg)"/>
+  <g fill="#fff" opacity=".2"><path d="M980 190h70l-120 240h-120z"/><path d="M1130 190h38l-120 240h-70z"/><path d="M1290 190h90l-120 240h-130z"/></g>
+  <g fill="#fff"><circle cx="1232" cy="300" r="7"/><circle cx="1250" cy="276" r="5"/><circle cx="1238" cy="252" r="4"/><circle cx="1254" cy="232" r="3"/></g></g>
+ <path d="M0 190H1470" stroke="#fff" stroke-width="5" stroke-dasharray="26 10"/>
+ <!-- platform -->
+ <path d="M1500 178V62h22v116zM1572 178V62h12v116z" fill="#d93a22"/><path d="M1370 48h230v16h-230z" fill="#d93a22"/><path d="M1370 60h230v6h-230z" fill="#9c2412"/>
+ <path d="M1522 90h50M1522 118h50M1522 146h50" stroke="#d93a22" stroke-width="6"/><path d="M1470 48V14h130" fill="none" stroke="#0a2c44" stroke-width="5"/>
+ <!-- diver, arms first -->
+ <g transform="translate(1282 98) rotate(38)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path d="M-62 -8L-22 -2" stroke="#8a4f33" stroke-width="11"/><path d="M22 0L60 -3L92 -9" stroke="#b56d48" stroke-width="14"/>
+  <path d="M-18 0H22" stroke="#0a2c44" stroke-width="24"/><path d="M-18 -4H18" stroke="#1d5478" stroke-width="7"/><path d="M-62 2L-20 4" stroke="#b56d48" stroke-width="11"/><circle cx="-37" cy="0" r="13" fill="#ffd23e"/></g>
+ <!-- standing swimmer, shallow -->
+ <g transform="translate(330 190)"><path d="M-13 0h26l-3 58h-8l-2-34-2 34h-8z" fill="#0a2c44" opacity=".55"/><path d="M-15 2q0-30 15-30t15 30z" fill="#7a452c"/><circle cy="-42" r="13" fill="#7a452c"/><path d="M-14-43a14 14 0 0 1 28 0z" fill="#d93a22"/></g>
+ <g fill="#fff" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="30"><g class="shallow"><text x="400" y="310">1.2 m</text><text x="400" y="340" font-size="18" font-weight="500">Stand, chat, learn to float</text></g><text x="1492" y="330" text-anchor="start">3.8 m</text></g>
+</svg>
+
+<section class="band" id="visit">
+ <div class="in">
+  <div class="visit">
+   <div><h2>Bring a costume. We’ve got the rest.</h2><a class="go" href="#swim">Book a lane</a></div>
+   <div><h3>Open</h3><p>Monday to Friday<br>6:00 to 22:00</p><p style="margin-top:10px">Saturday and Sunday<br>7:00 to 20:00</p></div>
+   <div><h3>Find us</h3><p>14 Harbour Steps, by the old boat sheds. Bike racks at the door, tram stop two minutes away.</p></div>
+   <div><h3>Ask us</h3><p>555 0148<br>The front desk answers whenever the pool is open.</p></div>
+  </div>
+  <div class="note"><span>Longwater is a made-up club. This is a sample website, so bookings aren’t real.<br>Designed and built by Dan. Want a site like this? <a href="mailto:dtsivion@gmail.com">dtsivion@gmail.com</a></span><a href="#top">Back to the water</a></div>
+ </div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id), still=matchMedia('(prefers-reduced-motion:reduce)');
+
+/* ---------- three waters ---------- */
+const W=[
+ {t:8,n:'Cold plunge',d:'A deep stone tub for four, straight off the changing rooms. Step in slowly, breathe out, and get out as soon as you’ve had enough.',c:[13,58,110]},
+ {t:28,n:'Long pool',d:'The big one: fifty metres, eight lanes, and a floor you can read from the surface. Warm enough to slip in without the shiver.',c:[11,114,134]},
+ {t:39,n:'Hot pool',d:'Outside, shoulder deep, with a bench all the way round. Best in the rain, or last thing on a winter evening.',c:[186,50,28]}];
+const near=v=>W.reduce((a,b)=>Math.abs(b.t-v)<Math.abs(a.t-v)?b:a);
+const temp=$('temp');
+$('picks').innerHTML=W.map(w=>`<button data-t="${w.t}">${w.n}</button>`).join('');
+const showT=()=>{const v=+temp.value,i=v<28?0:1,a=W[i],b=W[i+1],k=(v-a.t)/(b.t-a.t),n=near(v);
+ $('water').style.setProperty('--w',`rgb(${a.c.map((x,j)=>Math.round(x+(b.c[j]-x)*k))})`);
+ $('deg').textContent=v+'°';$('wname').textContent=n.n;$('wdesc').textContent=n.d;
+ temp.setAttribute('aria-valuetext',`${v} degrees, ${n.n}`);
+ for(const x of $('picks').children)x.setAttribute('aria-pressed',+x.dataset.t===n.t)};
+let slide=0;
+const glide=to=>{cancelAnimationFrame(slide);if(still.matches){temp.value=to;return showT()}
+ const from=+temp.value,s=performance.now();const f=n=>{const k=Math.min(1,(n-s)/650),e=1-(1-k)**3;temp.value=Math.round(from+(to-from)*e);showT();if(k<1)slide=requestAnimationFrame(f)};slide=requestAnimationFrame(f)};
+temp.oninput=()=>{cancelAnimationFrame(slide);showT()};
+$('picks').onclick=e=>{const b=e.target.closest('button');if(b)glide(+b.dataset.t)};
+showT();
+
+/* ---------- timetable and booking ---------- */
+const NAME={swim:'Open lane',club:'Swim club',learn:'Lessons',aqua:'Aqua class',family:'Family float'};
+const WEEK=[[[6,12,'swim'],[12,14,'club'],[14,22,'swim']],[[6,9,'club'],[9,22,'swim']],[[6,9,'club'],[9,17,'swim'],[17,20,'club'],[20,22,'swim']],[[6,16,'swim'],[16,20,'club'],[20,22,'swim']],
+ [[6,15,'swim'],[15,18,'learn'],[18,22,'swim']],[[6,9,'swim'],[9,11,'aqua'],[11,15,'swim'],[15,18,'learn'],[18,22,'swim']],[[6,9,'swim'],[9,11,'aqua'],[11,15,'swim'],[15,18,'learn'],[18,20,'aqua'],[20,22,'swim']],[[6,10,'swim'],[10,12,'learn'],[12,19,'swim'],[19,22,'aqua']]];
+const REST=[[[7,20,'swim']],[[7,10,'club'],[10,20,'swim']],[[7,10,'club'],[10,20,'swim']],[[7,18,'swim'],[18,20,'aqua']],
+ [[7,9,'swim'],[9,12,'learn'],[12,20,'swim']],[[7,9,'swim'],[9,12,'learn'],[12,17,'family'],[17,20,'swim']],[[7,12,'swim'],[12,17,'family'],[17,20,'swim']],[[7,12,'swim'],[12,17,'family'],[17,20,'swim']]];
+const now=new Date(), DAYS=Array.from({length:7},(_,i)=>new Date(now.getFullYear(),now.getMonth(),now.getDate()+1+i));
+const plan=d=>[0,6].includes(DAYS[d].getDay())?REST:WEEK, hr=h=>h+':00';
+const long=d=>DAYS[d].toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+const st={day:0,lane:0,slot:0,hour:7,people:1,towels:0};
+const blk=()=>plan(st.day)[st.lane][st.slot];
+$('hours').innerHTML=Array.from({length:9},(_,i)=>`<span>${hr(6+i*2)}</span>`).join('');
+const cost=()=>st.people*9+st.towels*3;
+const draw=()=>{
+ $('days').innerHTML=DAYS.map((d,i)=>`<button data-day="${i}" aria-pressed="${i===st.day}">${d.toLocaleDateString('en-GB',{weekday:'short'})}<b>${d.getDate()}</b></button>`).join('');
+ $('lanes').innerHTML=plan(st.day).map((l,i)=>`<div class="lane"><i>${i+1}</i>${l.map(([a,b,k],j)=>{
+  const p=`style="left:calc(${(a-6)/16*100}% + 3px);width:calc(${(b-a)/16*100}% - 6px)"`;
+  return k==='swim'?`<button class="s" ${p} data-lane="${i}" data-slot="${j}" aria-pressed="${i===st.lane&&j===st.slot}" aria-label="Lane ${i+1}, open ${hr(a)} to ${hr(b)}">${b-a>2?'Open lane':'Open'}</button>`:`<div class="s ${k}" ${p}>${NAME[k]}</div>`}).join('')}</div>`).join('');
+ const [a,b]=blk();
+ $('pick').textContent=`Lane ${st.lane+1}, ${long(st.day)}`;
+ $('times').innerHTML=Array.from({length:b-a},(_,i)=>`<button data-h="${a+i}" aria-pressed="${a+i===st.hour}">${hr(a+i)}</button>`).join('');
+ $('people').textContent=st.people;$('towels').textContent=st.towels;$('total').textContent='$'+cost();
+ for(const x of document.querySelectorAll('.step button')){const v=st[x.dataset.k]+ +x.dataset.d;x.disabled=v<(x.dataset.k==='people'?1:0)||v>6}
+};
+const act=(fn,sel)=>{$('said').textContent='';fn();draw();if(sel)document.querySelector(sel)?.focus({preventScroll:true})};
+const fix=()=>{const [a,b]=blk();if(st.hour<a||st.hour>=b)st.hour=a};
+$('days').onclick=e=>{const b=e.target.closest('button');if(b)act(()=>{st.day=+b.dataset.day;if(blk()?.[2]!=='swim'){st.slot=plan(st.day)[st.lane].findIndex(x=>x[2]==='swim')}fix()},`[data-day="${b.dataset.day}"]`)};
+$('lanes').onclick=e=>{const b=e.target.closest('button');if(b)act(()=>{st.lane=+b.dataset.lane;st.slot=+b.dataset.slot;fix()},`[data-lane="${b.dataset.lane}"][data-slot="${b.dataset.slot}"]`)};
+$('times').onclick=e=>{const b=e.target.closest('button');if(b)act(()=>st.hour=+b.dataset.h,`[data-h="${b.dataset.h}"]`)};
+for(const x of document.querySelectorAll('.step button'))x.onclick=()=>act(()=>st[x.dataset.k]+=+x.dataset.d);
+$('hold').onclick=()=>$('said').textContent=`Lane ${st.lane+1} is yours at ${hr(st.hour)} on ${long(st.day)}, for ${st.people} ${st.people>1?'swimmers':'swimmer'}. On a live site this is where you’d pay $${cost()}.`;
+draw();
+
+$('plist').innerHTML=[['One swim','Any lane, any hour','$9'],['Ten swims','Share them with whoever you like','$75'],['Every day','Monthly, stop whenever you want','$58'],['Under 16','One swim, with an adult in the building','$4']]
+ .map(p=>`<div class="row"><dt>${p[0]}<small>${p[1]}</small></dt><dd>${p[2]}</dd></div>`).join('');
+
+/* ---------- the pool ---------- */
+const pool=$('pool'),cv=$('gl'),ov=$('over'),o=ov.getContext('2d'),gl=cv.getContext('webgl',{antialias:false,alpha:false});
+const N=10,drops=new Float32Array(N*4).fill(-99);let di=0,w=0,h=0,dpr=1,res=0,ropes=[],lanesY=[],T=0;
+const drop=(x,y,a)=>{drops.set([x,y,T,a],di*4);di=(di+1)%N};
+const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const FS=`precision highp float;
+uniform vec2 R;uniform float P,T,Z;uniform sampler2D X;uniform vec4 D[${N}];
+float h1(vec2 p){p=fract(p*vec2(.1031,.1130));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13);}
+vec2 h2(vec2 p){return vec2(h1(p),h1(p+41.7));}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+1.),f.x),f.y);}
+float hgt(vec2 p){return ns(p/120.+vec2(T*.22,T*.13))*1.5+ns(p/52.-vec2(T*.3,-T*.21))*.55;}
+vec2 rip(vec2 p){vec2 g=vec2(0.);for(int i=0;i<${N};i++){float a=T-D[i].z;if(a>0.&&a<3.6){vec2 v=p-D[i].xy;float l=length(v)+.01,q=l-a*150.;
+ if(abs(q)<65.)g+=v/l*D[i].w*exp(-q*q*.0011-a*1.25)*(.085*cos(q*.085)-.0022*q*sin(q*.085));}}return g;}
+float vor(vec2 p){vec2 i=floor(p),f=fract(p);float m=1.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 g=vec2(float(x),float(y));vec2 r=g+.5+.42*sin(T*.7+6.283*h2(i+g))-f;m=min(m,dot(r,r));}return sqrt(m);}
+void main(){
+ vec2 p=vec2(gl_FragCoord.x,R.y*P-gl_FragCoord.y)/P;
+ float e=2.,c=hgt(p);vec2 g=vec2(hgt(p+vec2(e,0))-c,hgt(p+vec2(0,e))-c)/e+rip(p);
+ vec2 q=p+g*230.;
+ vec2 id=floor(q/Z),f=fract(q/Z);
+ float r=h1(id+3.);
+ vec2 uv=(id+.5)*Z/R;
+ float ink=step(.5,texture2D(X,uv).r);
+ vec3 tile=mix(vec3(.60,.90,.93),vec3(.76,.97,.97),r);
+ vec3 dark=mix(vec3(.02,.13,.27),vec3(.04,.22,.38),r);
+ vec3 col=mix(tile,dark,ink);
+ vec2 b=min(f,1.-f)*Z;float gr=1.-smoothstep(.35,1.25,min(b.x,b.y));
+ col=mix(col,mix(vec3(.47,.79,.84),vec3(.10,.30,.43),ink),gr*.75);
+ vec2 k=q/92.+g*3.+.35*vec2(ns(q/70.+T*.2),ns(q/70.-T*.17));
+ float ca=min(vor(k),vor(k*1.27+vec2(7.3,T*.16)));ca=pow(clamp(ca*1.5,0.,1.),3.);
+ col*=vec3(.42,.86,.92)*(.80+.1*ns(q/260.));
+ col+=ca*vec3(.55,.66,.60)*(1.-ink*.55);
+ col*=mix(.55,1.,smoothstep(0.,46.,q.y));
+ vec3 n=normalize(vec3(-g*7.,1.));
+ col+=pow(max(dot(n,normalize(vec3(-.32,-.42,1.))),0.),90.)*.20;
+ gl_FragColor=vec4(col,1.);}`;
+let U=null,tex=null;
+if(gl){
+ const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));return x};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+ if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  U={};for(const n of ['R','P','T','Z','X','D'])U[n]=gl.getUniformLocation(pr,n);
+  tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);for(const [k,v] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v)}}
+let Z=9;
+const layout=()=>{
+ w=pool.clientWidth;h=pool.clientHeight;dpr=Math.min(devicePixelRatio||1,1.5);
+ if(!res)res=dpr;cv.width=w*res;cv.height=h*res;ov.width=w*dpr;ov.height=h*dpr;
+ const two=w<700||w/h<1.5,words=two?['LONG','WATER']:['LONGWATER'],band=Math.min(74,h*.17);
+ Z=Math.max(4,Math.min(9,w/(two?72:165)));
+ const f=document.createElement('canvas');f.width=w;f.height=h;const c=f.getContext('2d');
+ c.fillStyle='#000';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.textAlign='center';c.font='400 100px "Archivo Black",Arial Black,sans-serif';
+ const room=(h-band*2)/words.length;ropes=[band];
+ words.forEach((s,i)=>{const m=c.measureText(s),cap=m.actualBoundingBoxAscent,sx=w*(two?.86:.88)/m.width,sy=Math.min(room*.74/cap,sx*2.1),y=band+room*(i+.5);
+  c.save();c.translate(w/2,y+cap*sy/2);c.scale(sx,sy);c.fillText(s,0,0);c.restore();ropes.push(band+room*(i+1))});
+ lanesY=[band*.52,h-band*.52];
+ if(U){gl.viewport(0,0,cv.width,cv.height);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,f)}
+};
+const cap=(x1,y1,x2,y2,t,c)=>{o.strokeStyle=c;o.lineWidth=t;o.beginPath();o.moveTo(x1,y1);o.lineTo(x2,y2);o.stroke()};
+const person=(x,y,dir,ph,skin,suit,hat,s)=>{
+ const arm=(p,side)=>{const cx=Math.cos(p),up=Math.sin(p)>0,ex=12+cx*17,hx=12+cx*42,ey=side*(15+5*Math.abs(Math.sin(p))),hy=side*(up?17:9);
+  o.globalAlpha=up?1:.42;cap(12,side*11,ex,ey,8,skin);cap(ex,ey,hx,hy,6.5,skin)};
+ o.save();o.translate(x+16,y+22);o.scale(dir*s,s);o.globalAlpha=.2;o.fillStyle='#04354a';o.beginPath();o.ellipse(-12,0,50,13,0,0,7);o.fill();o.restore();
+ o.save();o.translate(x,y);o.scale(dir*s,s);o.lineCap='round';
+ o.globalAlpha=.34;o.fillStyle='#fff';for(let i=0;i<7;i++){const a=ph*2.3+i*1.9;o.beginPath();o.arc(-74-i*7+Math.sin(a)*3,Math.sin(a*1.4)*9,5.5-i*.55,0,7);o.fill()}
+ const k=Math.sin(ph*3)*5;o.globalAlpha=.8;cap(-24,-6,-68,-6+k,9,skin);cap(-24,6,-68,6-k,9,skin);
+ arm(ph,-1);arm(ph+Math.PI,1);
+ o.globalAlpha=1;o.fillStyle=skin;o.beginPath();o.ellipse(3,0,19,14,0,0,7);o.fill();
+ o.fillStyle=suit;o.beginPath();o.ellipse(-11,0,21,11.5,0,0,7);o.fill();
+ o.fillStyle=hat;o.beginPath();o.ellipse(28,0,11.5,10,0,0,7);o.fill();o.globalAlpha=.45;o.fillStyle='#fff';o.beginPath();o.ellipse(29,-4,6,2.4,0,0,7);o.fill();
+ o.globalAlpha=.75;o.strokeStyle='#fff';o.lineWidth=2.5;o.beginPath();o.arc(24,0,21,-.75,.75);o.stroke();
+ o.restore()};
+let last=0,kick=0;
+const paint=()=>{
+ if(U){gl.uniform2f(U.R,w,h);gl.uniform1f(U.P,cv.width/w);gl.uniform1f(U.T,T);gl.uniform1f(U.Z,Z);gl.uniform1i(U.X,0);gl.uniform4fv(U.D,drops);gl.drawArrays(gl.TRIANGLES,0,3)}
+ o.setTransform(dpr,0,0,dpr,0,0);o.clearRect(0,0,w,h);
+ const bw=w<700?9:13,bh=w<700?10:15;
+ for(const y of ropes){
+  const at=x=>y+Math.sin(x*.011+T*1.1+y)*3+Math.sin(x*.027-T*1.6)*1.3;
+  o.globalAlpha=.2;o.strokeStyle='#04354a';o.lineWidth=bh*.8;o.beginPath();for(let x=0;x<=w+20;x+=20)o.lineTo(x+12,at(x)+20);o.stroke();o.globalAlpha=1;
+  for(let i=0,x=0;x<w;i++,x+=bw){const red=i%16<8,yy=at(x);o.fillStyle=red?'#d93a22':'#f6faf9';o.beginPath();o.roundRect?o.roundRect(x+.7,yy-bh/2,bw-1.4,bh,4):o.rect(x+.7,yy-bh/2,bw-1.4,bh);o.fill();
+   o.fillStyle=red?'#8f2010':'#a9c6cb';o.fillRect(x+2,yy+bh*.2,bw-4,bh*.2);o.fillStyle='#ffffffaa';o.fillRect(x+3,yy-bh*.33,bw-6,bh*.14)}}
+ const s=w<700?.72:Math.min(1.1,lanesY[0]/36),L=w+320;
+ const a=(T*62+w*.34+160)%L-160,b=w+160-((T*54+w*.42)%L);
+ person(a,lanesY[0],1,T*3.4,'#b56d48','#0a2c44','#ffd23e',s);person(b,lanesY[1],-1,T*3,'#e0a684','#d93a22','#f6faf9',s);
+ if(T-kick>.55&&!still.matches){kick=T;drop(a+24*s,lanesY[0],.3);drop(b-24*s,lanesY[1],.3)}
+};
+let seen=true,run=0,fr=0,sum=0,was=0,done=false;
+// Slow graphics chip: draw the water with fewer pixels until it runs smoothly. If fewer pixels don't help, the screen itself is capped: go back to sharp.
+const tune=ms=>{if(done||ms>200)return;fr++;sum+=ms;if(fr<30)return;const avg=sum/fr;fr=sum=0;if(was&&avg>was*.9){res=Math.min(dpr,res/.7);done=true;layout()}else if(avg>21&&res>.6){was=avg;res*=.7;layout()}else done=true};
+const loop=n=>{run=0;const dt=Math.min(.05,(n-last)/1000||0);tune(n-last);last=n;T+=dt;paint();if(seen&&!document.hidden&&!still.matches)run=requestAnimationFrame(loop)};
+const wake=()=>{if(!run){fr=sum=0;last=performance.now()}if(!run)run=requestAnimationFrame(loop)};
+let lx=0,ly=0,lt=0;
+const pos=e=>{const r=pool.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+pool.addEventListener('pointermove',e=>{const [x,y]=pos(e);if(!still.matches&&T-lt>.09&&Math.hypot(x-lx,y-ly)>16){drop(x,y,.55);lx=x;ly=y;lt=T}});
+pool.addEventListener('pointerdown',e=>{if(!still.matches)drop(...pos(e),1.5)});
+const ro=new ResizeObserver(()=>{layout();paint()});ro.observe(pool);
+const io=new IntersectionObserver(x=>{seen=x[0].isIntersecting;if(seen)wake()});io.observe(pool);
+document.addEventListener('visibilitychange',wake);still.addEventListener('change',wake);
+document.fonts?.load('400 100px "Archivo Black"','LONGWATER').then(()=>{layout();paint()}).catch(()=>{});
+}
+</script>
+</body>
+</html>
